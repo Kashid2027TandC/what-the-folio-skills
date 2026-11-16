@@ -1,6 +1,6 @@
 ---
 name: folio-intake
-description: Turns a student's raw material (resume, LinkedIn PDF, v1 portfolio link, notes, decks) into one portfolio.json file, or interviews them from scratch if they have nothing. Use when someone says "start my portfolio", "make my portfolio.json", "here is my resume", or runs folio-intake.
+description: Turns a student's raw material (resume, LinkedIn PDF, v1 portfolio link, notes, decks, and their images from a folder, chat attachments or the v1 site) into one portfolio.json file, or interviews them from scratch if they have nothing. Use when someone says "start my portfolio", "make my portfolio.json", "here is my resume", or runs folio-intake.
 ---
 
 # folio-intake
@@ -37,7 +37,11 @@ If they give a v1 portfolio URL and you can browse, read it. If you cannot brows
 After the projects, ask: "Which 3 to 5 projects would you show first?" Mark those `"hero": true`.
 
 ## Step 3: Images and files
-Images never go inside the JSON. Tell the student to create this folder and put files in it, then store only the **paths**:
+Images never go inside the JSON. The file stores only the **path** to each image. There are three ways the images get in; use whichever fits where you are running:
+- **Claude Code (you can read files):** ask the student to put their images in the `assets/` folder below. Read the folder and look at every image. If a file name does not say which project or person it belongs to, ask before renaming; never guess from the name. Then rename to the pattern (keep the real file type: a PNG stays `.png`; the extensions in the tree are examples) and write the paths into the JSON. A file you cannot place stays where it is, under its original name, and goes in the gaps list. Say what is still missing: covers, headshot, candids, each logo, and any file you could not place. Report any image under 1600px wide.
+- **ChatGPT or Gemini (no file access):** ask the student to attach the images in the chat, one message per project, plus one message for photos of them and one for logos, so you can see what each one shows. Tell them which file name to save each image under, and write that path into the JSON. You cannot save the files; they do it.
+- **They have a v1 site:** if you can browse, open the v1 link, list every image on it (hero photo, project screenshots, logos) and tell the student which to download and under which file name; if you can run code, download them into `assets/` yourself. If you cannot browse, ask the student to paste the image links or attach the images.
+Tell the student to create this folder:
 ```
 my-portfolio/
   portfolio.json
@@ -49,6 +53,8 @@ my-portfolio/
   writeups/<project-id>.md     (optional, for long case write-ups)
 ```
 Rules to pass on: headshots with the same background and light; screenshots landscape, at least 1600px wide; logos as transparent PNG or SVG; file names lowercase with hyphens.
+
+Your own rule: before saving, check every path in the JSON against the disk (or against what the student confirmed they saved). A path whose file is missing becomes "" and goes in the gaps, logos and testimonial photos included.
 
 ## Step 4: Write portfolio.json
 Use exactly this shape. Keep keys even if empty, so later skills can find them. If a photo, cover or logo file is not in the folder yet, set its path to "" and list it in the gaps; write the path only once the file exists. An empty list is [], not a list with one blank item. Write dates as "Jul 2023" and use "present" for a current job. `logos` hold file paths.

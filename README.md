@@ -1,6 +1,6 @@
 # What the Folio: portfolio skills
 
-Eight skills that take you from a pile of raw material to a portfolio a hiring manager actually opens. They were made for the *What the Folio* workshop and work in Claude Code, ChatGPT or Gemini.
+Nine skills that take you from a pile of raw material to a portfolio a hiring manager actually opens. They were made for the *What the Folio* workshop and work in Claude Code, ChatGPT or Gemini.
 
 ## The flow
 ```
@@ -8,18 +8,20 @@ folio-intake  ->  folio-sort  ->  choose your box (Classic / Cinematic / Playabl
                                         |
              IMPRESS (general)          |          APPLY (one company)
    folio-decode -> folio-visuals -> folio-prd      problem-finder -> brand-capture -> brand-fit -> folio-prd
+                 (folio-game for a playable one)
 ```
 
 | Skill | What it does | You get |
 |---|---|---|
-| `folio-intake` | Reads your resume, LinkedIn PDF, v1 link or notes, or interviews you from scratch | `portfolio.json` + a gaps list |
+| `folio-intake` | Reads your resume, LinkedIn PDF, v1 link or notes (and your images from a folder, attachments or the v1 site), or interviews you from scratch | `portfolio.json` + a gaps list |
 | `folio-sort` | Groups your projects the way your domain reads them (9 domains) | buckets, tags, one-line briefs, 3–5 hero projects |
 | `folio-decode` | Turns "I like this site" into element cards with the right technique names | `refs/cards.md`, moodboard, download list |
 | `folio-visuals` | Shot list and prompts for ChatGPT, Gemini, Higgsfield or local FLUX | prompts for covers, character sheets, product shots, a video loop |
 | `folio-prd` | Stitches everything into a one-page PRD and one build prompt, then checks the build | `PRD.md`, `BUILD-PROMPT.md`, a checklist |
-| `brand-capture` | Reads a company's real fonts, colours, logo and voice from its site | `design-system.md`, `tokens.json` |
+| `folio-game` | Picks a game that fits your job, writes the game brief, then remixes an open-source game (licence checked) or builds one in three passes | `game/BRIEF.md`, the playable site |
+| `brand-capture` | Reads a company's fonts, colours, logo and voice from a flow of app screenshots or from its site | `design-system.md`, `tokens.json` |
 | `brand-fit` | Maps your story into the company's product, in their voice | metaphor table, rewritten copy, PRD |
-| `problem-finder` | Finds real problems for your domain, scores them, plans research | problems with evidence, a hook, the 10-beat case, LinkedIn DMs |
+| `problem-finder` | Follows how the company makes money, marks the leaks, checks them from outside, picks one your role can fix | the leaks with evidence, the case in seven parts, a research plan, LinkedIn messages |
 
 ## Use them in Claude Code
 Copy the skill folders into your skills directory, then ask for them by name:
